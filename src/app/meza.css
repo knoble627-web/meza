@@ -24,11 +24,17 @@
   /* blur over a moving background is expensive on phones */
   .tv-order, .tv-nav nav { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .tv-order { background: color-mix(in srgb, var(--floor) 85%, transparent); }
-  /* keep the plates on their own layers, and stop iOS flicker on rotated layers */
-  .tv-table, .tv-plate { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  /* the dish photos are already round: no border-radius mask on a layer that turns */
+  .tv-plate img { border-radius: 0; }
   .tv-stage { -webkit-tap-highlight-color: transparent; }
 }
 
 /* older iOS ignores overflow: clip, which let the 2000px table widen the page */
 .tavola { overflow: hidden; overflow: clip; }
 .tv-stage { overscroll-behavior: none; -webkit-touch-callout: none; }
+
+/* Half-size table on phones (see table.tsx): keeps every layer under the GPU texture limit so iOS and Android
+   stop dropping tiles (blank patches) while the table turns. The camera scale is doubled in JS to compensate. */
+.tavola.is-zoomed .tv-table,
+.tavola.is-zoomed .tv-table-shadow,
+.tavola.is-zoomed .tv-light { zoom: 0.5; }

@@ -112,6 +112,10 @@ export function Table() {
     let raf = 0, lastAuto = r.started, seen = true;
     let W = el.clientWidth, H = el.clientHeight, v = views(W, H);
 
+    // On phones the 2000-unit table is drawn at half size in the DOM (CSS zoom) and the camera scale is doubled to match.
+    // The result looks identical, but each layer is a quarter of the pixels, which keeps it under the GPU's
+    // texture limit (about 4096px): above it, iOS and Android drop tiles and show blank patches while turning.
+    let Z = 1;
     let measured = false;
     const measure = () => {
       const nw = el.clientWidth, nh = el.clientHeight;
@@ -120,6 +124,9 @@ export function Table() {
       measured = true;
       W = nw; H = nh; v = views(W, H);
       host.classList.toggle("is-phone", v.phone);
+      const zoomed = v.phone && typeof CSS !== "undefined" && CSS.supports("zoom", "0.5");
+      host.classList.toggle("is-zoomed", zoomed);
+      Z = zoomed ? 0.5 : 1;
       // where the front plate is on screen, for the ingredients that scatter round it (changes only on resize)
       host.style.setProperty("--fx", `${v.detail.fx.toFixed(1)}px`);
       host.style.setProperty("--fy", `${v.detail.fy.toFixed(1)}px`);
@@ -161,7 +168,7 @@ export function Table() {
       r.cam.cx += (want.cx - r.cam.cx) * k;
       r.cam.cy += (want.cy - r.cam.cy) * k;
       r.cam.s += (want.s - r.cam.s) * k;
-      w.style.transform = `translate3d(${r.cam.cx.toFixed(2)}px, ${r.cam.cy.toFixed(2)}px, 0) scale(${r.cam.s.toFixed(5)})`;
+      w.style.transform = `translate3d(${r.cam.cx.toFixed(2)}px, ${r.cam.cy.toFixed(2)}px, 0) scale(${(r.cam.s / Z).toFixed(5)})`;
 
       // the table turns so that dish `pos` sits in direction alpha; it also spins in during the intro
       const theta = v.alpha - r.pos * STEP - (1 - ease) * 150;
