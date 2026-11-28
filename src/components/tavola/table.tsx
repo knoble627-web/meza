@@ -112,9 +112,18 @@ export function Table() {
     let raf = 0, lastAuto = r.started, seen = true;
     let W = el.clientWidth, H = el.clientHeight, v = views(W, H);
 
+    let measured = false;
     const measure = () => {
-      W = el.clientWidth; H = el.clientHeight; v = views(W, H);
+      const nw = el.clientWidth, nh = el.clientHeight;
+      // a phone's address bar sliding in and out nudges the height by under ~140px: not a real resize
+      if (measured && nw === W && Math.abs(nh - H) < 140) return;
+      measured = true;
+      W = nw; H = nh; v = views(W, H);
       host.classList.toggle("is-phone", v.phone);
+      // where the front plate is on screen, for the ingredients that scatter round it (changes only on resize)
+      host.style.setProperty("--fx", `${v.detail.fx.toFixed(1)}px`);
+      host.style.setProperty("--fy", `${v.detail.fy.toFixed(1)}px`);
+      host.style.setProperty("--pd", `${v.detail.plate.toFixed(1)}px`);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -174,11 +183,6 @@ export function Table() {
         if (sh) sh.style.transform = `rotate(${(-(theta + own)).toFixed(2)}deg) translate(${10 + 8 * smooth}px, ${16 + 14 * smooth}px)`;
         node.tabIndex = near > 0.5 ? 0 : -1;
       }
-
-      // tell the CSS where the front plate is on screen, for the ingredients that scatter round it
-      host.style.setProperty("--fx", `${v.detail.fx.toFixed(1)}px`);
-      host.style.setProperty("--fy", `${v.detail.fy.toFixed(1)}px`);
-      host.style.setProperty("--pd", `${v.detail.plate.toFixed(1)}px`);
     };
     raf = requestAnimationFrame(frame);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };

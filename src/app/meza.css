@@ -28,3 +28,7 @@
   .tv-table, .tv-plate { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .tv-stage { -webkit-tap-highlight-color: transparent; }
 }
+
+/* older iOS ignores overflow: clip, which let the 2000px table widen the page */
+.tavola { overflow: hidden; overflow: clip; }
+.tv-stage { overscroll-behavior: none; -webkit-touch-callout: none; }
