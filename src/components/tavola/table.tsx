@@ -125,7 +125,8 @@ export function Table() {
       W = nw; H = nh; v = views(W, H);
       host.classList.toggle("is-phone", v.phone);
       const zoomed = v.phone && typeof CSS !== "undefined" && CSS.supports("zoom", "0.5");
-      host.classList.toggle("is-zoomed", zoomed);
+      // a data attribute, not a class: React rewrites className whenever a dish opens or closes, which would wipe a class added here
+      if (zoomed) host.dataset.zoomed = "1"; else delete host.dataset.zoomed;
       Z = zoomed ? 0.5 : 1;
       // where the front plate is on screen, for the ingredients that scatter round it (changes only on resize)
       host.style.setProperty("--fx", `${v.detail.fx.toFixed(1)}px`);

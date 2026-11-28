@@ -35,6 +35,6 @@
 
 /* Half-size table on phones (see table.tsx): keeps every layer under the GPU texture limit so iOS and Android
    stop dropping tiles (blank patches) while the table turns. The camera scale is doubled in JS to compensate. */
-.tavola.is-zoomed .tv-table,
-.tavola.is-zoomed .tv-table-shadow,
-.tavola.is-zoomed .tv-light { zoom: 0.5; }
+.tavola[data-zoomed] .tv-table,
+.tavola[data-zoomed] .tv-table-shadow,
+.tavola[data-zoomed] .tv-light { zoom: 0.5; }
