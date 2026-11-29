@@ -310,7 +310,7 @@ export function Sections() {
                             <span className="tx-thumb">
                               {it.file ? (
                                 // eslint-disable-next-line @next/next/no-img-element
-                                <img src={`/dishes/${it.file}`} alt="" draggable={false} loading="lazy" decoding="async" />
+                                <img src={`/${it.file.startsWith("drink-") ? "drinks" : "dishes"}/${it.file}`} alt="" draggable={false} loading="lazy" decoding="async" />
                               ) : (
                                 <span className="tx-bowl" aria-hidden>{it.title[0]}</span>
                               )}
@@ -367,7 +367,13 @@ export function Sections() {
               const d = DISHES[w.with];
               return (
                 <div key={w.name} className="tx-wine-row">
-                  <div className="tx-wine-name"><b>{w.name}</b><span>{w.from} · {w.kind}</span></div>
+                  <div className="tx-wine-name">
+                    {w.file ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="tx-wine-pic" src={`/drinks/${w.file}`} alt="" draggable={false} loading="lazy" decoding="async" />
+                    ) : null}
+                    <div className="tx-wine-txt"><b>{w.name}</b><span>{w.from} · {w.kind}</span></div>
+                  </div>
                   <div className="tx-wine-with">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/dishes/${d.file}`} alt="" draggable={false} loading="lazy" decoding="async" />

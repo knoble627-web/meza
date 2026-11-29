@@ -73,7 +73,7 @@ export const DISHES: Dish[] = [
     linen: "#ecdcc6", floor: "#2b1410", accent: "#e8553a",
     ingredients: ["tomato", "chilli", "garlic", "lemon"],
     onThePlate: ["Charcoal-grilled meat", "Ugali", "Sukuma wiki", "Kachumbari: tomato, onion, coriander"],
-    allergens: "Ask the kitchen", pairing: "A cold Tusker" },
+    allergens: "Ask the kitchen", pairing: "Fresh lime soda" },
   { file: "dish-04.webp", course: "From the pan", name: ["Beef pilau,", "kachumbari"], price: 800,
     line: "Spiced rice cooked with slow-cooked beef, with a cold tomato and onion kachumbari.",
     linen: "#efdcc0", floor: "#2a1814", accent: "#e8883a",
@@ -170,7 +170,7 @@ export const MENU = {
   },
   /**
    * More to add, listed under the dishes: sides, drinks, anything.
-   * `file` is a round cut-out in /public/dishes (leave "" to draw a plain bowl).
+   * `file` is a round cut-out in /public/dishes or /public/drinks, e.g. "drink-01.webp" (leave "" to draw a plain bowl).
    */
   more: [
     {
@@ -185,11 +185,11 @@ export const MENU = {
     {
       course: "To drink",
       items: [
-        { file: "", name: "Fresh passion juice", line: "Pressed to order, no added sugar.", price: 350 },
-        { file: "", name: "Tamarind juice", line: "Sweet and sharp, served cold.", price: 300 },
-        { file: "", name: "Tangawizi soda", line: "Ginger, lime and soda.", price: 250 },
-        { file: "", name: "Kenyan coffee", line: "A medium roast, from a Kenyan farm.", price: 300 },
-        { file: "", name: "Chai", line: "Milky spiced tea.", price: 250 },
+        { file: "drink-01.webp", name: "Fresh passion juice", line: "Pressed to order, no added sugar.", price: 350 },
+        { file: "drink-03.webp", name: "Tamarind juice", line: "Sweet and sharp, served cold.", price: 300 },
+        { file: "drink-04.webp", name: "Tangawizi soda", line: "Ginger, lime and soda.", price: 250 },
+        { file: "drink-07.webp", name: "Kenyan coffee", line: "A medium roast, from a Kenyan farm.", price: 300 },
+        { file: "drink-08.webp", name: "Chai", line: "Milky spiced tea.", price: 250 },
       ],
     },
   ],
@@ -206,14 +206,14 @@ export const DRINKS = {
   colJug: "Jug / pot",
   note: "Prices in Kenyan shillings.",
   list: [
-    { name: "Fresh passion juice", from: "Pressed to order", kind: "Juice", glass: 350, jug: 1200, with: 0 },
-    { name: "Fresh lime soda", from: "Sweet or salted", kind: "Soft", glass: 300, jug: 1000, with: 1 },
-    { name: "Tusker lager", from: "Kenya", kind: "Beer", glass: 450, jug: 0, with: 2 },
-    { name: "Tamarind juice", from: "House recipe", kind: "Juice", glass: 300, jug: 1000, with: 3 },
-    { name: "Tangawizi soda", from: "Ginger, lime, soda", kind: "Soft", glass: 250, jug: 900, with: 4 },
-    { name: "Dawa", from: "Vodka, honey, lime", kind: "Cocktail", glass: 700, jug: 2600, with: 5 },
-    { name: "Fresh coconut water", from: "The coast", kind: "Juice", glass: 300, jug: 0, with: 6 },
-    { name: "Kenyan coffee", from: "Medium roast", kind: "Coffee", glass: 300, jug: 900, with: 7 },
+    { name: "Fresh passion juice", from: "Pressed to order", kind: "Juice", glass: 350, jug: 1200, with: 0, file: "drink-01.webp" },
+    { name: "Fresh lime soda", from: "Sweet or salted", kind: "Soft", glass: 300, jug: 1000, with: 1, file: "drink-02.webp" },
+    { name: "Tamarind juice", from: "House recipe", kind: "Juice", glass: 300, jug: 1000, with: 3, file: "drink-03.webp" },
+    { name: "Tangawizi soda", from: "Ginger, lime, soda", kind: "Soft", glass: 250, jug: 900, with: 4, file: "drink-04.webp" },
+    { name: "Dawa", from: "Vodka, honey, lime", kind: "Cocktail", glass: 700, jug: 2600, with: 5, file: "drink-05.webp" },
+    { name: "Fresh coconut water", from: "The coast", kind: "Juice", glass: 300, jug: 0, with: 6, file: "drink-06.webp" },
+    { name: "Kenyan coffee", from: "Medium roast", kind: "Coffee", glass: 300, jug: 900, with: 7, file: "drink-07.webp" },
+    { name: "Chai", from: "Milky spiced tea", kind: "Tea", glass: 250, jug: 0, with: 7, file: "drink-08.webp" },
   ],
 };
 

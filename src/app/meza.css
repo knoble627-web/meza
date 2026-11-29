@@ -38,3 +38,9 @@
 .tavola[data-zoomed] .tv-table,
 .tavola[data-zoomed] .tv-table-shadow,
 .tavola[data-zoomed] .tv-light { zoom: 0.5; }
+
+/* drink photos in the bar table */
+.tx-wine-name { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); min-width: 0; }
+.tx-wine-pic { flex: none; width: clamp(52px, 5vw, 72px); height: clamp(52px, 5vw, 72px); border-radius: 50%; object-fit: cover; filter: drop-shadow(2px 4px 5px rgba(60, 30, 10, 0.3)); transition: transform 0.9s var(--ease); }
+@media (hover: hover) { .tx-wine-row:hover .tx-wine-pic { transform: scale(1.08); } }
+@media (max-width: 759px) { .tx-wine-pic { width: 48px; height: 48px; filter: none; } }
